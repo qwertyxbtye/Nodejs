@@ -6,6 +6,7 @@ let app = express()
 // entire route will be matched with the url from top to bottom , if any part of the route matches the url then the req would be served by that route 
 // if user types url something like '/namaste', '/test', '/app' , since the routes '/' matches with '/' of the url '/test' req would be served by '/' route 
 // order of routes matter
+
 app.use('/', (req,res) => {
     res.send('hello from server')
 })
@@ -31,15 +32,15 @@ app.listen(3000, () => {
 
 // all the routes are different and serve different req , even though the name is same
 app.get('/user', (req,res) => {
-    res.send('hello from server')
+    res.send('hello from user get')
 })
 
 app.post('/user', (req,res) => {
-    res.send('hello from test')
+    res.send('hello from user post')
 })
 
 app.delete('/user', (req,res) => {
-    res.send('hello from app')
+    res.send('hello from user delete')
 })
 
 
