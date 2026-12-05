@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const validator = require('validator')
 
 // attributes of user
 const userSchema = new mongoose.Schema({
@@ -12,7 +13,13 @@ const userSchema = new mongoose.Schema({
         type: Number 
     },
     emailId: { 
-        type: String 
+        type: String,
+        immutable: true,
+        validate(value){
+            if(!validator.isEmail(value)) {
+                throw new Error("not a valid email")
+            }
+        }    
     },
     password: { 
         type: String 

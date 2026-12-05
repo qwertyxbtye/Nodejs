@@ -17,7 +17,7 @@ app.post("/user", async (req, res) => {
     //   USER.create({dummyUser}).  does the same thing under the hood
     res.status(200).send("user created !");
   } catch (error) {
-    res.status(400).send("Something went wrong", error);
+    res.status(400).send("Something went wrong : " + error.message);
   }
 });
 
@@ -37,12 +37,15 @@ app.get('/user', async (req,res) => {
 // 3. update document
 
 app.patch('/user', async (req,res) => {
-    
+
+    let data = req.body
+
     try {
-        const user = await USER.findOneAndUpdate({ firstName: 'john'}, { firstName: 'John', lastName: 'Doe' })
+        const user = await USER.findOneAndUpdate({ firstName: 'john'}, data)
+        if(user === null) res.status(400).send('something went wrong')
         res.send('user updated successfullt !!' , user)
     } catch (error) {
-        res.status(400).send('something went wrong')
+        res.status(400).send(error)
     }
 })
 
